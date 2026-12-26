@@ -15,10 +15,11 @@ export default function Profile({ name, bio, image }: ProfileProps) {
         width={128}
         height={128}
         loading="eager"
-        className="size-32 rounded-full object-cover"
+        unoptimized
+        className="size-32 rounded-full object-cover shadow-[0_2px_6px_rgb(120_60_30/0.14),0_18px_36px_-10px_rgb(120_60_30/0.4)] ring-4 ring-white/80"
       />
-      <h1 className="mt-6 text-2xl font-bold">{name}</h1>
-      <p className="mt-2 text-foreground/70">{bio}</p>
+      <h1 className="mt-7 text-[1.75rem] leading-tight font-bold tracking-tight">{name}</h1>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-balance break-keep text-muted">{bio}</p>
     </header>
   );
 }

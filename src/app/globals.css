@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #fdf6ea;
+  --foreground: #3b2a20;
+  --muted: #755d4e;
+  --accent: #b4552d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 스크롤해도 움직이지 않는 배경: 크림색 > 연한 살구색 + 은은한 빛 번짐 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 36rem at 10% -5%, #fffdf8 0%, transparent 65%),
+    radial-gradient(44rem 34rem at 100% 55%, #ffc9a899 0%, transparent 70%),
+    radial-gradient(40rem 30rem at 0% 100%, #ffd9b899 0%, transparent 70%),
+    linear-gradient(165deg, #fdf6ea 0%, #fdeada 50%, #fbd9c3 100%);
 }
