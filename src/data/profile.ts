@@ -1,4 +1,6 @@
 export type LinkItem = {
+  // 클릭 수를 저장하는 이름표. 바꾸면 그 링크의 클릭 수가 0부터 다시 시작됩니다.
+  id: string;
   title: string;
   url: string;
 };
@@ -17,8 +19,8 @@ export const profile: ProfileData = {
   bio: "풀스택 개발자 : 요즘에는 AI 개발에 관심이 많아요",
   image: "/profile.jpg",
   links: [
-    { title: "🐙 깃허브", url: "https://github.com/packstudio" },
-    { title: "📝 블로그", url: "https://dtong.tistory.com/" },
-    { title: "🔍 네이버", url: "https://naver.com" },
+    { id: "github", title: "🐙 깃허브", url: "https://github.com/packstudio" },
+    { id: "blog", title: "📝 블로그", url: "https://dtong.tistory.com/" },
+    { id: "naver", title: "🔍 네이버", url: "https://naver.com" },
   ],
 };
